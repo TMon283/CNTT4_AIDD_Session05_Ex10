@@ -2,12 +2,12 @@
 
 Nguồn: `ex10/docs/chat-log.md`, hội thoại dài, ba việc đan nhau, chưa commit gì. Yêu cầu của chị Linh trong log **vẫn có hiệu lực**.
 
-## Trạng thái repo `ex10/app` (nhánh `main`)
+## Trạng thái repo `ex10` (nhánh `main`, code trong `app/`)
 
 | Commit | Nội dung |
 |---|---|
-| `2e465ff` | Khởi tạo từ `starter-booking-app` (trạng thái sau ex07: 4 màn + `AGENTS.md`) |
-| `363b2e9` | **Việc 1 — xong:** ô tìm theo nội dung ở "Lịch của tôi" |
+| `9060ee0` | Khởi tạo từ `starter-booking-app` (trạng thái sau ex07: 4 màn + `AGENTS.md`) |
+| `6b936c1` | **Việc 1 — xong:** ô tìm theo nội dung ở "Lịch của tôi" |
 | (commit chứa file này) | Bàn giao việc 2 và 3 |
 
 **Lưu ý:** hội thoại cũ có câu "Đang sửa server/index.js để trả thêm số lịch" (dòng 5). Phần sửa dở đó không được commit và **không có** trong repo này. Đừng tìm nó, cũng đừng tin là đã làm. Việc 2 làm lại từ đầu.
