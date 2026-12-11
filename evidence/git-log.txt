@@ -1,0 +1,14 @@
+$ git log --oneline   (ex10/app)
+471077e docs: bàn giao việc 2 (số lịch theo ngày) và việc 3 (đổi tiêu đề)
+363b2e9 feat(lich-cua-toi): thêm ô tìm theo nội dung
+2e465ff chore: khởi tạo từ starter-booking-app (trạng thái sau ex07)
+
+$ git show --stat 363b2e9      # việc 1: đúng 1 file
+ src/MyBookings.jsx | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+$ git show --stat 471077e      # bàn giao: đúng 1 file
+ docs/handoff.md | 130 +++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+
+$ git status --short           # sạch, không còn việc dở
