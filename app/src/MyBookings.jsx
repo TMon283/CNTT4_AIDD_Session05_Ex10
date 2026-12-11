@@ -22,6 +22,7 @@ export default function MyBookings({onBookRoom}) {
   const [editStartTime, setEditStartTime] = useState('');
   const [editEndTime, setEditEndTime] = useState('');
   const [editError, setEditError] = useState('');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -113,6 +114,12 @@ export default function MyBookings({onBookRoom}) {
     }
   };
 
+  // NFC so the same Vietnamese text typed by different IMEs still matches; diacritics are kept.
+  const keyword = query.trim().normalize('NFC').toLowerCase();
+  const visibleBookings = keyword
+    ? bookings.filter((item) => item.title.normalize('NFC').toLowerCase().includes(keyword))
+    : bookings;
+
   if (loading) {
     return <p className="status-text">Đang tải lịch đặt phòng...</p>;
   }
@@ -128,8 +135,18 @@ export default function MyBookings({onBookRoom}) {
           </button>
         </div>
       ) : (
+        <>
+        <label>
+          Tìm theo nội dung
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        {visibleBookings.length === 0 ? (
+          <div className="empty-state">
+            <p>Không tìm thấy lịch phù hợp</p>
+          </div>
+        ) : (
         <div className="booking-list">
-          {bookings.map((booking) => {
+          {visibleBookings.map((booking) => {
             const isEditing = editingId === booking.id;
             const isConfirming = confirmingId === booking.id;
 
@@ -229,6 +246,8 @@ export default function MyBookings({onBookRoom}) {
             );
           })}
         </div>
+        )}
+        </>
       )}
     </section>
   );
